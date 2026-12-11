@@ -1,25 +1,17 @@
-= Methodology
-== Mathematical Notation
-$ V = (I - gamma P)^(-1) R $ <eq:value>
+#import "../template.typ": index-entry
+= Beispiel-Kapitel: Noch ein Kapitel
 
-@eq:value illustrates numbered mathematical notation.
+blabla
 
-== Code and Algorithms
-#figure(
-  raw("def example(x):\n    return x + 1", lang: "python", block: true),
-  caption: [Example Python listing.],
-) <lst:example>
+== Abschnitt mit Coding
+
+Der folgende Quelltext wird auch im Quelltextverzeichnis#index-entry("Quelltext") referenziert:
 
 #figure(
-  block(stroke: (top: 0.8pt, bottom: 0.8pt), inset: 8pt)[
-    *Input:* A sequence of records
+  raw("import numpy as np\nimport matplotlib.pyplot as plt\nimport pandas as pd\nfrom apyori import apriori\n\nmovie_data = pd.read_csv('./movie_dataset.csv', header = None)\nnum_records = len(movie_data)\nprint(num_records)", lang: "python", block: true),
+  caption: [`PrintMovieDB.py`],
+) <lst:movie>
 
-    + Load the records.
-    + Validate each record.
-    + Return valid records.
-  ],
-  kind: "algorithm",
-  supplement: [Algorithm],
-  numbering: "1",
-  caption: [Example validation algorithm.],
-) <alg:example>
+== Noch ein Abschnitt mit Coding
+
+Blabla

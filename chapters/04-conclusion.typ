@@ -1,6 +1,11 @@
-= Conclusion
-== Findings
-Summarize the key findings and answer the research question.
+= Zusammenfassung
 
-== Outlook
-Discuss limitations and future work.
+Dieses Kapitel enthält die Zusammenfassung der Arbeit mit Fazit und Ausblick.
+
+== Fazit
+
+...
+
+== Ausblick
+
+...
