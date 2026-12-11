@@ -2,45 +2,38 @@
 
 Dieses Kapitel enthält die Einleitung mit ihren verschiedenen Abschnitten/Sections und Unterabschnitten.
 
-== Beispiel Abschnitt: LaTeX-Installation
+== Beispiel Abschnitt: Typst-Installation
 
-Zur Verwendung von LaTeX ist die Installation einer Distribution z. B. TeXLive, MikTex etc. sowie eines Editors z. B. TeXStudio, TeXnicCenter etc. notwendig.
+Zur Verwendung von Typst ist die Installation der Typst-CLI (z. B. über `winget`, `brew` oder `cargo`) sowie eines Editors (z. B. VS Code mit der Erweiterung *Tinymist Typst*) notwendig.
 
-Installieren Sie zunächst die Distribution und anschließend den Editor. Beim ersten Start des Editors öffnet sich ein Konfigurationsassistent, der zunächst nach dem Pfad der installierten Distribution fragt.
+Installieren Sie zunächst Typst und anschließend den Editor. Beim Öffnen der Datei `main.typ` in VS Code wird automatisch eine Live-Vorschau des PDFs bereitgestellt.
 
-Nach der Installation können Einstellungen z. B. für einen PostScript-Viewer gemacht werden. Dieser Schritt kann ohne Weiteres übersprungen werden. Entscheidend sind die Einstellungen für den pdf-Viewer.
+Jetzt kann Typst verwendet werden. Um die Ausgabe eines Dokumentes als PDF zu erzeugen, wird das Dokument kompiliert (`typst compile main.typ`).
 
-Jetzt kann LaTeX verwendet werden. Um die Ausgabe eines Dokumentes zu erzeugen, muss das Dokument kompiliert werden (Ausgabe > Aktives Dokument > Erstellen und betrachten).
+=== Beispiel Unterabschnitt: Aufbau eines Typst-Dokuments
 
-=== Beispiel Unterabschnitt: Aufbau eines LaTeX-Dokuments
-
-Ein LaTeX-Dokument besteht in der Regel aus folgenden Komponenten:
-- Präambel
-- Titelseite
-- Textteil
+Ein Typst-Dokument besteht in der Regel aus folgenden Komponenten:
+- Präambel / Konfiguration (`metadata.typ`, `template.typ`)
+- Titelseite (`#cover(thesis)`)
+- Textteil (`chapters/*.typ`)
 
 === Beispiel Unterabschnitt auf zweiter Ebene: Präambel
 
-In der Präambel werden global die Einstellungen für das gesamte Dokument definiert. Hierbei können z. B. die Seitenränder, der Zeilenabstand oder auch die Sprache für die Silbentrennung festgelegt werden. In der ersten Zeile eines jeden Dokumentes wird dabei immer die zu verwendende Klasse festgelegt. Standardmäßig kann hier die Artikel-Klasse gewählt werden:
+In der Präambel von `main.typ` werden global die Einstellungen für das gesamte Dokument definiert. Hierbei können z. B. die Seitenränder, der Zeilenabstand oder auch die Sprache für die Silbentrennung festgelegt werden:
 
-`\documentclass[12pt,titlepage]{article}`
+```typst
+#import "metadata.typ": thesis
+#import "template.typ": *
+#set document(title: thesis.title, author: str(thesis.author.text))
+#show: base-layout
+#set text(lang: thesis.lang)
+```
 
-In den eckigen Klammern wird dabei u.a. die Standardschriftgröße für das gesamte Dokument festgelegt.
-
-Außerdem werden in der Präambel die für das Dokument benötigten Pakete festgelegt. Gebräuchlich sind vor allem folgende Pakete:
-- `\usepackage[ngerman]{babel}`
-- `\usepackage[latin1]{inputenc}`
-- `\usepackage{color}`
-- `\usepackage[a4paper]{geometry}`
-- `\usepackage{amssymb}`
-- `\usepackage{amsthm}`
-- `\usepackage{graphicx}`
-
-Im vorliegenden Fall werden die Pakete in der Konfigurationsdatei `config.tex` festgelegt, deren Inhalt durch `\input{config}` in das Hauptdokument `master.tex` inkludiert wird.
+Im vorliegenden Fall werden die Layout-Funktionen in der Konfigurationsdatei `template.typ` und die persönlichen Angaben in `metadata.typ` festgelegt, deren Inhalte in das Hauptdokument `main.typ` importiert werden.
 
 ==== Beispiel Unterabschnitt auf zweiter Ebene: Titelseite
 
-Nachdem die Dokumenten-Klasse und die zu verwendenden Pakete festgelegt worden sind, folgt die Titelseite. Da die Titelseite bereits Teil des eigentlichen Dokuments ist, muss ihr unbedingt der Befehl `\begin{document}` vorausgehen. Am Ende des Dokuments sollte der Befehl `\end{document}` gesetzt werden. Alles was nach diesem Befehl steht, wird vom Compiler nicht mehr beachtet.
+Nachdem die Konfigurationen und Metadaten geladen wurden, folgt die Titelseite über `#cover(thesis)`. Danach beginnen die Verzeichnisse und der eigentliche Textteil.
 
 == Noch ein Beispiel-Abschnitt
 

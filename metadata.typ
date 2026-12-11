@@ -13,7 +13,7 @@
   academic-supervisor: [Ihr(e) wissenschaftliche(r) Betreuer(in)],
   company-supervisor: [Ihr(e) Firmenbetreuer(in)],
   period: [dd.mm.yyyy – DD.MM.YYYY],
-  lang: "en", // "de" for a German thesis; cover/declarations remain German.
+  lang: "de", // "de" for German, "en" for English; cover/declarations remain German.
   confidential: false, // Only enable after agreement with your company.
   acknowledgements: true,
   list-figures: true,

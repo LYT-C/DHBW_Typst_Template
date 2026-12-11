@@ -1,11 +1,11 @@
 #import "../template.typ": index-entry
-= Beispiel-Kapitel: Gebrauchsanleitung LaTeX
+= Beispiel-Kapitel: Gebrauchsanleitung Typst
 
-In diesem Kapitel werden die Grundlagen von LaTeX#index-entry("LaTeX") vorgestellt.
+In diesem Kapitel werden die Grundlagen von Typst#index-entry("Typst") vorgestellt.
 
 == Übersicht über die Vorlage
 
-Die Vorlage wurde im UTF-8 Encoding erstellt. Sollten daher z. B. Umlaute in Ihrem LaTeX-Editor nicht korrekt dargestellt werden, überprüfen Sie bitte die Encoding-Einstellungen des Editors. In seltenen Fällen müssen Sie die Vorlage danach noch einmal neu in den Editor einbinden.
+Die Vorlage wurde im UTF-8 Encoding erstellt.
 Die Vorlage beinhaltet die folgenden, in @tab:dateien aufgelisteten Dateien:
 
 #figure(
@@ -15,59 +15,51 @@ Die Vorlage beinhaltet die folgenden, in @tab:dateien aufgelisteten Dateien:
     table.hline(stroke: 0.8pt),
     table.header([*Dateiname*], [*Beschreibung*]),
     table.hline(stroke: 0.5pt),
-    [`master.tex`], [Die Hauptdatei. Alle anderen Dateien werden von dieser Datei eingezogen.],
-    [`abstract.tex`], [Die Kurzfassung der Arbeit.],
-    [`config.tex`], [Konfigurationseinstellungen der einzelnen Pakete],
-    [`acronyms.tex`], [Definition von Abkürzungen.],
-    [`titlepage.tex`], [Titelseite der Arbeit. *Bitte Anpassen!*],
-    [`anleitung.tex`], [Diese Anleitung],
+    [`main.typ`], [Die Hauptdatei. Alle anderen Dateien werden von dieser Datei eingebunden.],
+    [`metadata.typ`], [Persönliche Angaben und globale Optionen. *Bitte Anpassen!*],
+    [`template.typ`], [Layout-, Formatierungs- und Hilfsfunktionen der Vorlage.],
+    [`frontmatter/abstract.typ`], [Die Kurzfassung der Arbeit.],
+    [`acronyms.typ`], [Definition von Abkürzungen.],
     [`bibliography.bib`], [Die Literaturdatenbank -- hier können Sie die verwendete Literatur einpflegen.],
-    [`ewerkl.tex`], [Ehrenwörtliche Erklärung. *Bitte Anpassen!*],
-    [`appendix.tex`], [Anhang bzw. Anhänge],
+    [`frontmatter/declaration.typ`], [Ehrenwörtliche Erklärung. *Bitte Anpassen!*],
+    [`appendices/appendix-a.typ`], [Anhang bzw. Anhänge.],
     table.hline(stroke: 0.8pt),
   ),
   caption: [Übersicht über die Dateien der Vorlage],
 ) <tab:dateien>
 
-Es werden -- unter anderem -- die folgenden Zusatzpakete von dieser Vorlage eingezogen und sollten daher in aktuellen Versionen installiert sein:
-- `KOMA-Script` bzw. die Dokumentenklasse `scrreprt`
-- `hyperref` für PDF-Informationen und Links
-- `babel` für länderspezifische Einstellungen
-- `csquotes` für sprachabhängige Anführungszeichen (Befehl: `\enquote`)
-- `acronym` für das Erstellen des Abkürzungsverzeichnisses
-- `booktabs` für das typografisch schöne Setzen von Tabellen
-- `varioref` für einfaches Referenzieren
-- `listings` für schöne Quelltexte
-- `algorithm` für schöne Algorithmen
-- `biblatex` und `biber` für die Erstellung des Literaturverzeichnisses.
+Typst bringt die meisten Funktionen bereits nativ mit (ohne separate Zusatzpakete):
+- `#set text(lang: ...)` für länderspezifische Einstellungen und Silbentrennung
+- `#outline()` für Inhalts-, Abbildungs-, Tabellen-, Quelltext- und Algorithmenverzeichnis
+- `#figure(...)` und `@label` für Abbildungen, Tabellen, Code und Referenzen
+- `#bibliography("bibliography.bib", style: "ieee")` für die Erstellung des Literaturverzeichnisses
+- `#index-entry("...")` und `#index-list()` (in `template.typ` definiert) für das Stichwortverzeichnis.
 
-Alle Konfigurationen dieser Vorlage#index-entry("Vorlage") können in der Datei `config.tex` eingesehen und ggf. verändert werden. Bitte schauen Sie sich die entsprechenden Dokumentationen der Pakete an (https://www.ctan.org), um deren Verwendung und Möglichkeiten jenseits der hier gezeigten Beispiele zu erlernen.
+Alle Konfigurationen dieser Vorlage#index-entry("Vorlage") können in der Datei `template.typ` eingesehen und ggf. verändert werden. Weitere Informationen finden Sie in der offiziellen Dokumentation (https://typst.app/docs).
 
-== Übersetzung von LaTeX-Dateien
+== Übersetzung von Typst-Dateien
 
-Die Übersetzung von LaTeX-Dateien erfolgt in mehreren Schritten und unter der Zuhilfenahme unterschiedlicher Programme. Das Hauptdokument (hier die Datei `master.tex`) wird mittels `pdflatex` zu einem PDF übersetzt. Ggf. ist eine mehrfache Übersetzung notwendig, um z. B. das Inhaltsverzeichnis korrekt darzustellen.
-
-Für die Einbindung des Literaturverzeichnisses#index-entry("Literaturverzeichnis") wird nicht mehr das ältere `bibtex`, sondern das neuere `biber` in Kombination mit `biblatex` verwendet. Bitte stellen Sie Ihren LaTeX-Editor so ein, dass die Verwendung von Biber beim Übersetzungsprozess erfolgt.
+Die Übersetzung von Typst-Dateien erfolgt direkt in einem einzigen Schritt. Das Hauptdokument (hier die Datei `main.typ`) wird mittels `typst compile main.typ` zu einem PDF übersetzt. Ein mehrfaches Kompilieren ist in Typst nicht nötig.
 
 == Verwendung von Akronymen
 
-Akronyme#index-entry("Akronym") müssen in der Datei `acronyms.tex` definiert werden (schauen Sie sich hierzu bitte die entsprechende Paket-Dokumentation an!). Ein definiertes Akronym kann dann mit dem Befehl `\ac` verwendet werden, so wird z. B. `\ac{DHBW}` zu Duale Hochschule Baden-Württemberg (DHBW). Im weiteren Verlauf wird das Akronym dann nur noch in der Kurzform dargestellt: DHBW. Die Aufnahme eines verwendeten Akronyms in das Abkürzungsverzeichnis erfolgt automatisch @TestOnlineQuelle, @ME12.
+Akronyme#index-entry("Akronym") werden in der Datei `acronyms.typ` gepflegt. Im Text wird bei der ersten Verwendung die Langform zusammen mit der Kurzform ausgeschrieben (z. B. Duale Hochschule Baden-Württemberg (DHBW)) und im weiteren Verlauf nur noch die Kurzform (DHBW) verwendet @TestOnlineQuelle @ME12.
 
 == Zitieren von Quellen
 
-Mit dem Befehl `\cite` kann zitiert werden. Z. B. so: @ME12 oder Vgl. @ME12. Sollen mehrere Referenzen auf einmal gesetzt werden, können Sie dies mit dem Befehl `\cites` oder zum Teil wieder mit `\cite` erreichen. Z. B. so: @ME12 @TD15. Die Übernahme der Quellen in das Literaturverzeichnis erfolgt automatisch. Ein Beispiel für eine Online-Quelle ist ebenfalls enthalten @TestOnlineQuelle.
+Mit `@Key` (z. B. `@ME12`) oder `#cite(<ME12>)` kann zitiert werden. Sollen mehrere Referenzen auf einmal gesetzt werden, können sie direkt hintereinander geschrieben werden, z. B. `@ME12 @TD15`. Die Übernahme der Quellen in das Literaturverzeichnis erfolgt automatisch. Ein Beispiel für eine Online-Quelle ist ebenfalls enthalten @TestOnlineQuelle.
 
-Wird `cite` konsequent verwendet, kann in der Datei `config.tex` der Zitierstil#index-entry("Zitierstil") umgeschaltet werden, ohne dass im Text Veränderungen vorgenommen werden müssen. Vorkonfigurierte Stile sind Numerisch (numeric), Alphabetisch (alphabetic), IEEE (ieee), Harvard (apa), Chicago (authoryear), etc. entweder im Text (inline) oder als Fußnoten (footnote).
+Wird `@Key` konsequent verwendet, kann in der Datei `main.typ` über den Parameter `style` in `#bibliography("bibliography.bib", title: none, style: "ieee")` der Zitierstil#index-entry("Zitierstil") umgeschaltet werden, ohne dass im Text Veränderungen vorgenommen werden müssen.
 
-Soll einer Abbildung eine Quellenangabe zugefügt werden, bietet es sich an, diese direkt in der jeweiligen Abbildungsbeschriftung zu hinterlegen. Hierfür kann der Befehl `\cite` verwendet werden, um eine ungewollte Fußnote zu vermeiden. Ein Beispiel ist in @fig:test zu sehen.
+Soll einer Abbildung eine Quellenangabe zugefügt werden, kann diese direkt in der jeweiligen Abbildungsbeschriftung (`caption`) hinterlegt werden. Ein Beispiel ist in @fig:test zu sehen.
 
 == Text in Anführungszeichen
 
-Soll ein Text in Anführungszeichen gesetzt werden, kann dies über den Befehl `\enquote` „so erreicht werden“. Die Anführungszeichen ändern sich automatisch auf die jeweiligen Länderspezifika, wenn die Spracheinstellung des `babel`-Pakets geändert wird. Voreinstellung ist die deutsche Verwendung von Anführungszeichen.
+Anführungszeichen werden in Typst direkt als typografische Zeichen (z. B. `„so erreicht werden“` oder über `"` mit automatischer Anpassung an `#set text(lang: ...)`) gesetzt.
 
 == Verwendung eines Index
 
-Wenn Sie einen Index#index-entry("Index") oder Stichwortverzeichnis#index-entry("Stichwortverzeichnis") erstellen wollen, de-kommentieren Sie den Befehl `"\makeindex"` in der LaTeX-Präambel#index-entry("Präambel"). Um Einträge Ihres Textes in den Index aufzunehmen, verwenden Sie an der entsprechenden Stelle im Text den Befehl `"\index{<Eintrag>}"`. Um einen Index zu erstellen, verwenden Sie den Befehl `makeindex.exe`, der ggf. auch in Ihrem LaTeX-Editor als Shortcut enthalten ist. Danach müssen Sie Ihre LaTeX-Datei erneut kompilieren. Der Index wird am Ende Ihres Dokuments eingefügt.
+Wenn Sie einen Index#index-entry("Index") oder Stichwortverzeichnis#index-entry("Stichwortverzeichnis") erstellen wollen, aktivieren Sie `index: true` in `metadata.typ`. Um Einträge Ihres Textes in den Index aufzunehmen, verwenden Sie an der entsprechenden Stelle im Text `#index-entry("<Eintrag>")`. Der Index wird am Ende Ihres Dokuments automatisch über `#index-list()` eingefügt.
 
 == Beispiele
 
@@ -75,13 +67,13 @@ Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Ut purus elit, vestibu
 
 === Unterabschnitte
 
-Es#index-entry("Unterabschnitte") gibt neben `\chapter` auch noch `\section`, `\subsection`, `\subsubsection` etc. Eine zu starke Untergliederung des Textes sollte jedoch vermieden werden (z. B. ein Abschnitt 3.4.2.5.3).
+Es#index-entry("Unterabschnitte") gibt neben `=` (Kapitel) auch noch `==`, `===`, `====` etc. Eine zu starke Untergliederung des Textes sollte jedoch vermieden werden (z. B. ein Abschnitt 3.4.2.5.3).
 
 === Tabellen und Abbildungen
 
-Tabellen#index-entry("Tabelle") und Abbildungen#index-entry("Abbildung") sind sogenannte _Floating Objects_, d. h. LaTeX setzt diese Objekte an Positionen, die satztechnisch geeignet sind. Daher kann es vorkommen, dass Tabellen oder Abbildungen auf einer anderen Seite erscheinen, die dann referenziert werden müssen. Hier ein Beispiel dafür:
+Tabellen#index-entry("Tabelle") und Abbildungen#index-entry("Abbildung") sind sogenannte _Floating Objects_, d. h. Typst setzt diese Objekte an Positionen, die satztechnisch geeignet sind. Daher kann es vorkommen, dass Tabellen oder Abbildungen auf einer anderen Seite erscheinen, die dann referenziert werden müssen. Hier ein Beispiel dafür:
 
-In @tab:tabelle1 ist eine Tabelle abgebildet, die referenziert wurde. Gleiches kann man auch mit Abbildungen machen, wie z. B. mit @fig:test. LaTeX kümmert sich darum, wo die Abbildungen gesetzt werden und passt den Text der Referenz entsprechend an. Abbildungen sollten -- falls möglich -- als Vektor-PDF eingebunden werden, da diese dann beliebig skalieren können.
+In @tab:tabelle1 ist eine Tabelle abgebildet, die referenziert wurde. Gleiches kann man auch mit Abbildungen machen, wie z. B. mit @fig:test. Typst kümmert sich darum, wo die Abbildungen gesetzt werden und passt den Text der Referenz entsprechend an. Abbildungen sollten -- falls möglich -- als Vektor-SVG oder PDF eingebunden werden, da diese dann beliebig skalieren können.
 
 #figure(
   table(
@@ -120,14 +112,14 @@ Algorithmen#index-entry("Algorithmus") können als Pseudocodes dargestellt und r
 
 #figure(
   block(stroke: (top: 0.8pt, bottom: 0.8pt), inset: 8pt)[
-    *procedure* Euclid($a, b$) #h(1fr) _// The g.c.d. of a and b_ \
+    *procedure* Euclid($a, b$) #h(1fr) _\/\/ The g.c.d. of a and b_ \
     #h(1em) $r <- a mod b$ \
-    #h(1em) *while* $r != 0$ *do* #h(1fr) _// We have the answer if r is 0_ \
+    #h(1em) *while* $r != 0$ *do* #h(1fr) _\/\/ We have the answer if r is 0_ \
     #h(2em) $a <- b$ \
     #h(2em) $b <- r$ \
     #h(2em) $r <- a mod b$ \
     #h(1em) *end while* \
-    #h(1em) *return* $b$ #h(1fr) _// The gcd is b_ \
+    #h(1em) *return* $b$ #h(1fr) _\/\/ The gcd is b_ \
     *end procedure*
   ],
   kind: "algorithm",
