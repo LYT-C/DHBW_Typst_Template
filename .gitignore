@@ -1,36 +1,6 @@
-# LaTeX-Hilfsdateien
-*.aux
-*.bbl
-*.bcf
-*.blg
-*.fdb_latexmk
-*.fls
-*.idx
-*.ilg
-*.ind
-*.loa
-*.lof
-*.log
-*.lol
-*.lot
-*.out
-*.run.xml
-*.synctex.gz
-*.synctex(busy)
-*.toc
-*.xdv
-*.dvi
-
-# Markdown-Paket (Cache und Hilfsdateien)
-_markdown_*/
-*.markdown.in
-*.markdown.lua
-*.markdown.out
-*.debug-extensions.json
-
-# Erzeugte PDFs (Abbildungen in images/ dürfen PDFs sein)
+# Erzeugte PDFs (Abbildungen in img/ dürfen PDFs sein)
 *.pdf
-!images/*.pdf
+!img/*.pdf
 
 # Build- und Release-Artefakte
 /build/
@@ -42,5 +12,4 @@ _markdown_*/
 *.bak
 *.sav
 *~
-.vscode/
 .idea/
