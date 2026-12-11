@@ -1,14 +1,30 @@
+// ============================================================================
+// Hauptdatei der Arbeit (entspricht master.tex in LaTeX)
+// ============================================================================
+// Hinweise für LaTeX-Umsteiger:
+// - Persönliche Angaben und Optionen (z. B. Sprache, Verzeichnisse): -> metadata.typ
+// - Layout, Schriftarten und Formatierung (entspricht config.tex):  -> template.typ
+// - Kapitel einbinden: #include "chapters/..." (entspricht \input{...})
+// - Seitenumbruch:     #pagebreak()            (entspricht \cleardoublepage)
+// ============================================================================
+
 #import "metadata.typ": thesis
 #import "template.typ": *
+
+// PDF-Metadaten und globales Grundlayout setzen
 #set document(title: thesis.title, author: str(thesis.author.text))
 #show: base-layout
 #set text(lang: thesis.lang)
 
+// Titelseite (keine Seitenzahl)
 #cover(thesis)
 
-// Front matter: page i begins with the declaration (cover is unnumbered).
+// ============================================================================
+// Vorspann (Front Matter): Römische Seitenzahlen (i, ii, ...), beginnend bei i
+// ============================================================================
 #set page(numbering: "i", number-align: right, header: running-header(lang: thesis.lang, chapter-label: false), footer-descent: 6.5mm, header-ascent: 15.5mm)
 #counter(page).update(1)
+
 #unnumbered([Ehrenwörtliche Erklärung], listed: false)
 #include "frontmatter/declaration.typ"
 #pagebreak()
@@ -24,6 +40,7 @@
   pagebreak()
 }
 
+// Inhaltsverzeichnis (\tableofcontents)
 #v(52pt, weak: false)
 #unnumbered(if thesis.lang == "de" { [Inhaltsverzeichnis] } else { [Contents] }, listed: false)
 #{
@@ -39,6 +56,7 @@
 }
 #pagebreak()
 
+// Optionale Verzeichnisse (Ein-/Ausschalten in metadata.typ)
 #if thesis.list-figures {
   v(52pt, weak: false)
   unnumbered(if thesis.lang == "de" { [Abbildungsverzeichnis] } else { [List of Figures] })
@@ -61,20 +79,26 @@
   outline(title: none, target: figure.where(kind: "algorithm"))
   pagebreak()
 }
+
 #unnumbered([Abkürzungsverzeichnis])
 #include "acronyms.typ"
 #pagebreak()
 
-// Body and abstract: approximately 18pt baseline distance (LaTeX onehalfspacing).
+// Kurzfassung / Abstract (1,5-facher Zeilenabstand wie im Hauptteil)
 #set par(leading: 9.5pt, spacing: 7.2pt)
 #unnumbered([Kurzfassung (Abstract)])
 #include "frontmatter/abstract.typ"
 #pagebreak()
 
-// Main body: restart Arabic page and chapter counters.
+// ============================================================================
+// Hauptteil (Main Body): Arabische Seitenzahlen (1, 2, ...), Kapitel ab 1
+// ============================================================================
 #set page(numbering: "1", header: running-header(lang: thesis.lang), number-align: right, footer-descent: 6.5mm, header-ascent: 15.5mm)
 #counter(page).update(1)
 #counter(heading).update(0)
+
+// Tipp: Vor jedem neuen Kapitel #pagebreak() und #reset-chapter-counters() aufrufen,
+// damit Abbildungs-, Tabellen- und Gleichungszähler pro Kapitel neu starten.
 #reset-chapter-counters()
 #include "chapters/01-introduction.typ"
 #pagebreak()
@@ -87,6 +111,9 @@
 #reset-chapter-counters()
 #include "chapters/04-conclusion.typ"
 
+// ============================================================================
+// Anhang (Appendices): Nummerierung A, B, ... (Ein-/Ausschalten in metadata.typ)
+// ============================================================================
 #if thesis.appendices {
   pagebreak()
   set page(header: running-header(lang: thesis.lang, chapter-label: false))
@@ -99,6 +126,9 @@
   include "appendices/appendix-b.typ"
 }
 
+// ============================================================================
+// Literaturverzeichnis & Index (\printbibliography, \printindex)
+// ============================================================================
 #pagebreak()
 #set page(header: running-header(lang: thesis.lang, chapter-label: false))
 #set par(leading: 6.1pt, spacing: 7.2pt)
