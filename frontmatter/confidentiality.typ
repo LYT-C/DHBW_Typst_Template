@@ -1,0 +1,2 @@
+// Mustertext aus der LaTeX-Vorlage; mit Firma abstimmen.
+Der Inhalt dieser Arbeit darf weder als Ganzes noch in Auszügen Personen außerhalb des Prüfungsprozesses und des Evaluationsverfahrens zugänglich gemacht werden, sofern keine anders lautende Genehmigung der Ausbildungsstätte vorliegt.
